@@ -1,0 +1,16 @@
+services:
+  doc-extractor:
+    build: .
+    container_name: voegestor-doc-extractor
+    env_file:
+     - .env
+    volumes:
+      - ./app:/code/app
+    ports:
+      - "8002:8000"
+    networks:
+      - voegestor-api_default
+
+networks:
+  voegestor-api_default:
+    external: true
